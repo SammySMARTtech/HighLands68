@@ -25,6 +25,21 @@ Real-DEMs terrain for **Highlands '68**, generated with the
 - **`check.png`** — headless render verification screenshot
   (`ok: true, hasCanvas: true, loadingHidden: true, errors: []`).
 
+## Game integration
+
+`../game/index.html` is the full Highlands '68 game with this terrain merged in:
+
+- The real DEM (resampled to a 384×384 int16 grid, embedded as base64) is added
+  as a relief layer inside the game's `heightAt()` — sampled at 4× horizontal
+  scale with ±5 m playable amplitude, so all mission features (trails, LZs,
+  paddies, river, trenches) keep working on top of real Ia Drang topography.
+- LZ flatten zones now anchor to the real terrain height.
+- The real satellite image (1280×1280 JPEG) modulates the terrain's vertex
+  colors at 50%, blended with the game's palette cues (trail dirt, paddy mud).
+- Verified in-game headlessly (see `../game/verification/`): player ground-snap
+  matches `groundY()`, no console errors, satellite coloring and distant hills
+  render correctly.
+
 ## Notes
 
 - GitHub does not preview HTML files — download and open locally to view.
